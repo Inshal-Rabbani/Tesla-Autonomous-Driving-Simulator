@@ -1,10 +1,14 @@
 ![Tesla Autonomous Driving Simulator · Virtual sensors · Logic rules · Pygame](overview.png)
 
-[Controls](#run-locally) · [Controller](ai/tesla_brain.py) · [Sensor model](ai/sensors.py)
+[**Try the controller replay ↗**](https://inshal-rabbani.github.io/Tesla-Autonomous-Driving-Simulator/) · [Controls](#run-locally) · [Controller](ai/tesla_brain.py) · [Sensor model](ai/sensors.py)
 
 A Python and Pygame simulation of a car negotiating traffic, pedestrians and obstacles. The controller combines Prolog-style rules with a search routine that scores possible actions. The dashboard shows which decision the controller made.
 
 [Run the simulation](#run-locally) · [Driving rules](ai/prolog_rules.pl) · [Flowcharts](docs/Readme.md) · [MIT license](LICENSE)
+
+## Browser demo
+
+Change the lane availability, obstacle and distance in the browser to explore 976 states from [TeslaBrain.update](ai/tesla_brain.py). The replay illustrates individual controller decisions with the car in the middle lane. Run `python export_decisions.py --check` to compare every state with the Python code and check four key decisions. After changing the controller, run `python export_decisions.py` to rebuild the table. Use Pygame below for full vehicle motion.
 
 ## Watch a decision
 
