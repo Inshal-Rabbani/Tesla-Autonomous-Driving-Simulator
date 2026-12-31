@@ -1,93 +1,47 @@
-<div align="center">
+# Tesla Autonomous Driving Simulator
 
-# 🚗 TESLA – Autonomous Driving Simulator
+A Python and Pygame simulation of a car negotiating traffic, pedestrians and obstacles. The controller combines Prolog-style rules with a search routine that scores possible actions. The dashboard shows which decision the controller made.
 
-**An AI-controlled car that drives itself through traffic, obstacles and pedestrians, built with Python and Pygame.**
+[Run the simulation](#run-locally) · [Driving rules](ai/prolog_rules.pl) · [Flowcharts](docs/Readme.md) · [MIT license](LICENSE)
 
-![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
-![Pygame](https://img.shields.io/badge/Pygame-2.x-green)
-![OpenCV](https://img.shields.io/badge/OpenCV-video%20intro-5C3EE8?logo=opencv&logoColor=white)
-![License: MIT](https://img.shields.io/badge/license-MIT-blue)
+## Watch a decision
 
-</div>
+Press **S** to display the sensors and **D** to toggle debugging. Watch what happens as a pedestrian enters the road. Compare that response with the car approaching a slower vehicle in its lane.
 
-The simulator recreates a dynamic multi-lane road where a virtual Tesla navigates automatically. A sensor system
-detects obstacles, traffic, pedestrians and crossings, and an AI brain decides each moment whether to accelerate,
-brake, stop or change lanes, combining **Prolog-style logic rules** with search-based decisions and a safety override.
+![How the sensors, controller and simulation interact](docs/architecture.png)
 
-## ✨ Features
+| Stage | Code | What to look for |
+| :--- | :--- | :--- |
+| Observe | [Sensors](ai/sensors.py) | Distances to traffic, obstacles and pedestrians. |
+| Check rules | [Rule engine](ai/prolog_engine.py) | The engine reads [the rule file](ai/prolog_rules.pl) and proposes an action. |
+| Choose | [Controller](ai/tesla_brain.py#L296) | Pedestrians and braking take priority. The controller can also evaluate lane changes and score alternatives. |
+| Act | [Main loop](main.py) | The simulation updates the vehicle, checks collisions and redraws the scene. |
 
-- **Autonomous driving AI** – accelerate, brake, emergency stop, lane changes and safe-distance keeping
-- **Rule-based reasoning** – driving rules live in [`ai/prolog_rules.pl`](ai/prolog_rules.pl) and are evaluated by a
-  built-in Prolog engine, so behaviour can be changed without touching Python
-- **Sensor simulation** – distance sensing of cars, obstacles, pedestrians and road crossings
-- **Dynamic environment** – traffic, pedestrians and obstacles generated in real time
-- **Collision detection and driving statistics** – distance travelled, smooth driving, lane changes, crashes
-- **Learning memory** – the AI keeps a memory of past runs in `ai/memory.json`
-- **Animated start screen and live dashboard**
+## Run locally
 
-## 🧠 How it works
+Use Python 3.10 or newer in a desktop environment. Pygame runs the simulation, NumPy supports the calculations and OpenCV handles the video intro.
 
-![Architecture](docs/architecture.png)
-
-Each frame: **sensors** scan the road → the **brain** queries the logic rules with the sensor data → a **safety
-override** can force an emergency stop → the chosen **action** moves the car → the **dashboard** shows the decision and
-why it was taken. More detail and flowcharts: [`docs/`](docs/Readme.md).
-
-## 🚀 Getting started
-
-```bash
+```sh
 git clone https://github.com/Inshal-Rabbani/Tesla-Autonomous-Driving-Simulator.git
 cd Tesla-Autonomous-Driving-Simulator
 python -m venv .venv
-# Windows: .venv\Scripts\activate    macOS/Linux: source .venv/bin/activate
-pip install -r requirements.txt
+```
+
+Activate the environment with `source .venv/bin/activate` on Linux or macOS, or `.venv\Scripts\activate.bat` in Windows Command Prompt.
+
+```sh
+python -m pip install -r requirements.txt
 python main.py
 ```
 
-### Controls
+| Space | R | S | D | Esc |
+| :--- | :--- | :--- | :--- | :--- |
+| Pause or resume | Reset | Show sensors | Debug mode | Exit |
 
-| Key | Action |
-|---|---|
-| `SPACE` | Pause / resume |
-| `R` | Reset the simulation |
-| `S` | Toggle sensor visualisation |
-| `D` | Toggle debug mode |
-| `ESC` | Exit |
+## Experiment with the controller
 
-## 📁 Project structure
+Start with the [simulation settings](config.py) and inspect [the action evaluator](ai/tesla_brain.py#L187-L293). Change one setting per run and watch how braking or lane changes vary. The simulator can update [its memory file](ai/memory.json) between sessions.
 
-```
-Tesla-Autonomous-Driving-Simulator
-├── main.py                 # simulation controller and game loop
-├── config.py               # screen, physics and AI parameters
-├── ai/
-│   ├── tesla_brain.py      # decision making (logic rules, search, safety override)
-│   ├── prolog_engine.py    # small Prolog rule engine
-│   ├── prolog_rules.pl     # the driving rules
-│   ├── sensors.py          # sensor system
-│   └── memory.json         # AI memory between runs
-├── environment/            # road, traffic, obstacles, pedestrians, crossings
-├── ui/                     # start screen, dashboard, animations
-├── assets/                 # car, houses, trees, intro video
-└── docs/                   # architecture, flowcharts, design notes
-```
+This is an independent educational simulation. It does not control a real vehicle. Reinforcement learning, intersections and weather effects are possible extensions.
 
-## 🛠️ Tech stack
-
-Python · Pygame · NumPy · OpenCV (intro video) · rule-based AI (Prolog-style) · real-time simulation
-
-## 🔭 Roadmap
-
-- Machine-learning and reinforcement-learning driving policies
-- Traffic lights, intersections and road rules
-- Weather and night driving
-- A larger map
-
-## 👤 Author
-
-**Inshal Raza Rabbani** – AI student · [GitHub](https://github.com/Inshal-Rabbani)
-
-## 📄 License
-
-[MIT](LICENSE)
+[Inshal Raza Rabbani](https://github.com/Inshal-Rabbani) · [MIT license](LICENSE)
