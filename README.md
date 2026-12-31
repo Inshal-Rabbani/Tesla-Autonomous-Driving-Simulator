@@ -8,6 +8,8 @@ A Python and Pygame simulation of a car negotiating traffic, pedestrians and obs
 
 ## Browser demo
 
+[![Controller replay showing a left lane change around a slower car](preview.jpg)](https://inshal-rabbani.github.io/Tesla-Autonomous-Driving-Simulator/)
+
 Change the lane availability, obstacle and distance in the browser to explore 976 states from [TeslaBrain.update](ai/tesla_brain.py). The replay illustrates individual controller decisions with the car in the middle lane. Run `python export_decisions.py --check` to compare every state with the Python code and check four key decisions. After changing the controller, run `python export_decisions.py` to rebuild the table. Use Pygame below for full vehicle motion.
 
 ## Watch a decision
