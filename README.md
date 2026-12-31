@@ -1,4 +1,6 @@
-# Tesla Autonomous Driving Simulator
+![Tesla Autonomous Driving Simulator · Virtual sensors · Logic rules · Pygame](overview.png)
+
+[Controls](#run-locally) · [Controller](ai/tesla_brain.py) · [Sensor model](ai/sensors.py)
 
 A Python and Pygame simulation of a car negotiating traffic, pedestrians and obstacles. The controller combines Prolog-style rules with a search routine that scores possible actions. The dashboard shows which decision the controller made.
 
